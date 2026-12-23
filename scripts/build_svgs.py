@@ -59,6 +59,82 @@ def cycle(n, i, total, hold_in=0.06, hold_out=0.03):
     return [p[0] for p in pts], [p[1] for p in pts]
 
 
+
+# ---------------------------------------------------------------- 3D globe
+import math
+
+
+def globe(t, cx, cy, R, labels, frames=36, dur=14):
+    """A rotating 3D particle sphere with labels orbiting its equator.
+
+    GitHub can't run WebGL in a README, so the 3D is pre-computed here: every
+    point is rotated and perspective-projected for each frame, and the SVG
+    plays those frames with SMIL <animate> (position, size and opacity give depth).
+    """
+    tilt = math.radians(-22)         # look slightly down on the globe (near side sits lower)
+    dist = 4.2 * R                   # camera distance for perspective
+
+    def project(x, y, z):
+        # tilt around the X axis
+        y, z = y * math.cos(tilt) - z * math.sin(tilt), y * math.sin(tilt) + z * math.cos(tilt)
+        k = dist / (dist - z)
+        return cx + x * k, cy + y * k, (z / R + 1) / 2   # depth 0 = back, 1 = front
+
+    def spin(x, y, z, a):
+        return x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a)
+
+    keys = ""  # evenly spaced frames: no keyTimes needed
+    anim = lambda attr, vals: (f'<animate attributeName="{attr}" values="{";".join(vals)}" '
+                               f'dur="{dur}s" repeatCount="indefinite"/>')
+
+    out = []
+    # soft glow + equator ring (a ring around the spin axis looks the same in every frame)
+    ry = 1.32 * R * abs(math.sin(tilt))
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="{R*1.25:.0f}" fill="url(#globeGlow)"/>')
+    ring = f'<ellipse cx="{cx}" cy="{cy}" rx="{1.32*R*1.02:.1f}" ry="{ry:.1f}" fill="none" stroke="{t["acc"]}" stroke-opacity="0.35" stroke-dasharray="3 6"/>'
+
+    # Fibonacci sphere points
+    N = 110
+    golden = math.pi * (3 - math.sqrt(5))
+    pts = []
+    for i in range(N):
+        y = 1 - 2 * (i + 0.5) / N
+        r = math.sqrt(1 - y * y)
+        a = golden * i
+        pts.append((math.cos(a) * r * R, y * R, math.sin(a) * r * R))
+
+    back, front = [], []
+    for i, (x, y, z) in enumerate(pts):
+        xs, ys, rs, os = [], [], [], []
+        for f in range(frames + 1):
+            X, Y, D = project(*spin(x, y, z, 2 * math.pi * f / frames))
+            xs.append(f"{X:.0f}"); ys.append(f"{Y:.0f}")
+            rs.append(f"{1.1 + 2.5 * D:.1f}"); os.append(f"{0.12 + 0.88 * D ** 1.5:.1f}")
+        col = t["acc2"] if (i % 3 == 0) else t["acc"]
+        out.append(f'<circle fill="{col}" cx="{xs[0]}" cy="{ys[0]}" r="{rs[0]}" opacity="{os[0]}">'
+                   + anim("cx", xs) + anim("cy", ys) + anim("r", rs) + anim("opacity", os) + '</circle>')
+
+    # a few latitude rings drawn as faint ellipses for structure
+    for lat in (-0.55, 0, 0.55):
+        rr = R * math.sqrt(1 - lat * lat)
+        _, py, _ = project(0, lat * R, 0)
+        out.append(f'<ellipse cx="{cx}" cy="{py:.1f}" rx="{rr:.1f}" ry="{rr*abs(math.sin(tilt)):.1f}" fill="none" '
+                   f'stroke="{t["acc"]}" stroke-opacity="0.12"/>')
+
+    out.append(ring)
+    # labels orbiting on the equator ring, sized and faded by depth
+    for k, name in enumerate(labels):
+        base = 2 * math.pi * k / len(labels)
+        xs, ys, fs, os = [], [], [], []
+        for f in range(frames + 1):
+            X, Y, D = project(*spin(1.32 * R, 0, 0, base + 2 * math.pi * f / frames))
+            xs.append(f"{X:.1f}"); ys.append(f"{Y + 4:.1f}")
+            fs.append(f"{9 + 6 * D:.1f}"); os.append(f"{0.25 + 0.75 * D:.2f}")
+        out.append(f'<text text-anchor="middle" font-family="{SANS}" font-weight="700" fill="{t["chipText"]}" '
+                   f'x="{xs[0]}" y="{ys[0]}" font-size="{fs[0]}" opacity="{os[0]}">{esc(name)}'
+                   + anim("x", xs) + anim("y", ys) + anim("font-size", fs) + anim("opacity", os) + '</text>')
+    return "".join(out)
+
 # ---------------------------------------------------------------- banner
 def banner(t):
     W, H = 1200, 320
@@ -115,14 +191,7 @@ def banner(t):
             )
         return "".join(out)
 
-    orbit = (
-        ring(205, 62, ["BLoC", "WebSockets", "REST", "SQLite", "CI/CD"], 26, reverse=True)
-        + f'<circle cx="{cx}" cy="{cy}" r="46" fill="url(#coreG)"><animate attributeName="r" values="44;48;44" dur="4s" repeatCount="indefinite"/></circle>'
-        + f'<circle cx="{cx}" cy="{cy}" r="46" fill="none" stroke="{t["acc2"]}" stroke-opacity="0.5"><animate attributeName="r" values="46;80" dur="3s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.5;0" dur="3s" repeatCount="indefinite"/></circle>'
-        # Flutter-style mark (generic chevrons)
-        + f'<g transform="translate({cx-17},{cy-22})" fill="#ffffff"><path d="M22 0 L34 0 L8 26 L2 20 Z" opacity="0.95"/><path d="M22 20 L34 20 L20 34 L34 48 L22 48 L8 34 Z" opacity="0.8"/></g>'
-        + ring(130, 38, ["Flutter", "Dart", "Firebase", "Kotlin", "Swift"], 18)
-    )
+    orbit = globe(t, 965, 158, 108, ["Flutter", "Dart", "Firebase", "BLoC", "Kotlin", "Swift", "WebSockets", "REST"])
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Pavithran M, Senior Flutter Developer">
 <defs>
@@ -131,6 +200,7 @@ def banner(t):
     <stop offset="0" stop-color="{t["acc"]}"/><stop offset="0.5" stop-color="{t["acc2"]}"/><stop offset="1" stop-color="{t["acc"]}"/>
     <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="5s" repeatCount="indefinite"/>
   </linearGradient>
+  <radialGradient id="globeGlow"><stop offset="0" stop-color="{t["acc2"]}" stop-opacity="0.22"/><stop offset="0.7" stop-color="{t["acc"]}" stop-opacity="0.08"/><stop offset="1" stop-color="{t["acc"]}" stop-opacity="0"/></radialGradient>
   <radialGradient id="coreG"><stop offset="0" stop-color="{t["acc2"]}"/><stop offset="1" stop-color="{t["acc"]}"/></radialGradient>
   <radialGradient id="glow" cx="0.8" cy="0.5" r="0.5"><stop offset="0" stop-color="{t["acc"]}" stop-opacity="0.22"/><stop offset="1" stop-color="{t["acc"]}" stop-opacity="0"/></radialGradient>
   {"".join(role_svg[i].split("</clipPath>")[0] + "</clipPath>" for i in range(n))}
