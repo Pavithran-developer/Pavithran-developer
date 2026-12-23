@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="1200" height="210" role="img" aria-label="Experience: Wethink 2021, 9X Technology 2023 to now">
+<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#7c9cff"/><stop offset="1" stop-color="#3dd6f5"/></linearGradient></defs>
+<line x1="200" y1="70" x2="1000" y2="70" stroke="#26314f" stroke-width="4" stroke-linecap="round"/><line x1="200" y1="70" x2="1000" y2="70" stroke="url(#tg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="800" stroke-dashoffset="800"><animate attributeName="stroke-dashoffset" from="800" to="0" dur="2.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.65 0 0.35 1"/></line><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.2s" dur="0.5s" fill="freeze"/>
+  <circle cx="200" cy="70" r="11" fill="#0f1629" stroke="#7c9cff" stroke-width="4"/>
+  <circle cx="200" cy="70" r="4" fill="#3dd6f5"/>
+  
+  <rect x="154" y="18" width="92" height="26" rx="13" fill="#161f38" stroke="#26314f"/>
+  <text x="200" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7c9cff">06/2021</text>
+  <text x="200" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e8edf7">Mobile Application Developer</text>
+  <text x="200" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#aab4c8">Wethink · Bengaluru</text>
+  <text x="200" y="164" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#7d89a3">Metal Pe · On Road · Lavendel</text>
+</g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.2s" dur="0.5s" fill="freeze"/>
+  <circle cx="600" cy="70" r="11" fill="#0f1629" stroke="#7c9cff" stroke-width="4"/>
+  <circle cx="600" cy="70" r="4" fill="#3dd6f5"/>
+  
+  <rect x="554" y="18" width="92" height="26" rx="13" fill="#161f38" stroke="#26314f"/>
+  <text x="600" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7c9cff">12/2023</text>
+  <text x="600" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e8edf7">Senior Flutter Developer</text>
+  <text x="600" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#aab4c8">9X Technology · Hyderabad</text>
+  <text x="600" y="164" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#7d89a3">9x Trader · AI GPT suite · Restaurant POS</text>
+</g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.2s" dur="0.5s" fill="freeze"/>
+  <circle cx="1000" cy="70" r="11" fill="#0f1629" stroke="#7c9cff" stroke-width="4"/>
+  <circle cx="1000" cy="70" r="4" fill="#3dd6f5"/>
+  <circle cx="1000" cy="70" r="11" fill="none" stroke="#7c9cff" stroke-width="2"><animate attributeName="r" values="11;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/></circle>
+  <rect x="954" y="18" width="92" height="26" rx="13" fill="#161f38" stroke="#26314f"/>
+  <text x="1000" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7c9cff">Now</text>
+  <text x="1000" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e8edf7">Building what's next</text>
+  <text x="1000" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#aab4c8">Open to new challenges</text>
+  <text x="1000" y="164" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#7d89a3">FinTech · AI · Real-time apps</text>
+</g>
+</svg>

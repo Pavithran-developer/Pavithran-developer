@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="5.5+ years, 10+ apps, 60K+ downloads, 5,000+ live stocks">
+<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#3056a6"/><stop offset="1" stop-color="#18a0c4"/></linearGradient></defs>
+<g opacity="0" transform="translate(10,20)">
+  <animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="10 44" to="10 20" begin="0.15s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+  <rect width="270" height="110" rx="16" fill="#ffffff" stroke="#d5ddef"/>
+  <text x="22" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="url(#sg)">5.5+</text>
+  <text x="22" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3c4a66">Years of experience</text>
+  <rect x="22" y="90" width="226" height="5" rx="2.5" fill="#f3f6fc"/>
+  <rect x="22" y="90" width="0" height="5" rx="2.5" fill="url(#sg)"><animate attributeName="width" from="0" to="170" begin="0.45s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect>
+</g><g opacity="0" transform="translate(300,20)">
+  <animate attributeName="opacity" from="0" to="1" begin="0.33s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="300 44" to="300 20" begin="0.33s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+  <rect width="270" height="110" rx="16" fill="#ffffff" stroke="#d5ddef"/>
+  <text x="22" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="url(#sg)">10+</text>
+  <text x="22" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3c4a66">Apps published</text>
+  <rect x="22" y="90" width="226" height="5" rx="2.5" fill="#f3f6fc"/>
+  <rect x="22" y="90" width="0" height="5" rx="2.5" fill="url(#sg)"><animate attributeName="width" from="0" to="192" begin="0.63s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect>
+</g><g opacity="0" transform="translate(590,20)">
+  <animate attributeName="opacity" from="0" to="1" begin="0.51s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="590 44" to="590 20" begin="0.51s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+  <rect width="270" height="110" rx="16" fill="#ffffff" stroke="#d5ddef"/>
+  <text x="22" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="url(#sg)">60K+</text>
+  <text x="22" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3c4a66">App downloads</text>
+  <rect x="22" y="90" width="226" height="5" rx="2.5" fill="#f3f6fc"/>
+  <rect x="22" y="90" width="0" height="5" rx="2.5" fill="url(#sg)"><animate attributeName="width" from="0" to="215" begin="0.81s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect>
+</g><g opacity="0" transform="translate(880,20)">
+  <animate attributeName="opacity" from="0" to="1" begin="0.69s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="880 44" to="880 20" begin="0.69s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/>
+  <rect width="270" height="110" rx="16" fill="#ffffff" stroke="#d5ddef"/>
+  <text x="22" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="url(#sg)">5,000+</text>
+  <text x="22" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3c4a66">Live stocks streamed</text>
+  <rect x="22" y="90" width="226" height="5" rx="2.5" fill="#f3f6fc"/>
+  <rect x="22" y="90" width="0" height="5" rx="2.5" fill="url(#sg)"><animate attributeName="width" from="0" to="203" begin="0.99s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect>
+</g>
+</svg>
