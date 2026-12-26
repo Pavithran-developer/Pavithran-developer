@@ -127,15 +127,15 @@
 
 <!-- Re-enable these when your public activity grows:
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Pavithran-python&show_icons=true&hide_border=true&bg_color=00000000&title_color=3d9df5&icon_color=7c9cff&text_color=8b95a8" height="170">
-  <img src="https://streak-stats.demolab.com?user=Pavithran-python&hide_border=true&background=00000000&ring=7c9cff&fire=3dd6f5&currStreakLabel=3d9df5" height="170">
+  <img src="https://github-readme-stats.vercel.app/api?username=Pavithran-developer&show_icons=true&hide_border=true&bg_color=00000000&title_color=3d9df5&icon_color=7c9cff&text_color=8b95a8" height="170">
+  <img src="https://streak-stats.demolab.com?user=Pavithran-developer&hide_border=true&background=00000000&ring=7c9cff&fire=3dd6f5&currStreakLabel=3d9df5" height="170">
 </p>
 -->
 
 <!-- Snake eating the contribution graph: generated daily by .github/workflows/snake.yml into the "output" branch -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pavithran-python/Pavithran-python/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Pavithran-python/Pavithran-python/output/github-snake.svg" width="100%" alt="Snake eating my contributions">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pavithran-developer/Pavithran-developer/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Pavithran-developer/Pavithran-developer/output/github-snake.svg" width="100%" alt="Snake eating my contributions">
 </picture>
 
 <a href="https://pavithranm.web.app">
@@ -145,4 +145,4 @@
   </picture>
 </a>
 
-<p align="center"><img src="https://komarev.com/ghpvc/?username=Pavithran-python&label=Profile%20views&color=3056a6&style=flat-square" alt="Profile views"></p>
+<p align="center"><img src="https://komarev.com/ghpvc/?username=Pavithran-developer&label=Profile%20views&color=3056a6&style=flat-square" alt="Profile views"></p>
